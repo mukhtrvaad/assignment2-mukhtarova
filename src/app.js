@@ -1,4 +1,5 @@
 const express = require('express');
+const expensesRouter = require('./routes/expenses.routes');
 
 const app = express();
 
@@ -10,5 +11,7 @@ app.get('/', (req, res) => {
         version: '2.0.0'
     });
 });
+
+app.use('/api/expenses', expensesRouter);
 
 module.exports = app;
