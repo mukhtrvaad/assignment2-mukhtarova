@@ -9,16 +9,14 @@ async function getAll(req, res) {
     });
 }
 
-async function getOne(req, res) {
+async function getOne(req, res, next) {
     const expense = await model.findById(req.params.id);
 
     if (!expense) {
-        return res.status(404).json({
-            error: {
-                status: 404,
-                message: 'Expense not found'
-            }
-        });
+        const error = new Error('Expense not found');
+        error.status = 404;
+
+        return next(error);
     }
 
     res.json({ data: expense });
@@ -31,7 +29,7 @@ async function create(req, res) {
     res.status(201).json({ data: expense });
 }
 
-async function update(req, res) {
+async function update(req, res, next) {
     const expense = await model.update(
         req.params.id,
         req.body,
@@ -39,27 +37,23 @@ async function update(req, res) {
     );
 
     if (!expense) {
-        return res.status(404).json({
-            error: {
-                status: 404,
-                message: 'Expense not found'
-            }
-        });
+        const error = new Error('Expense not found');
+        error.status = 404;
+
+        return next(error);
     }
 
     res.json({ data: expense });
 }
 
-async function remove(req, res) {
+async function remove(req, res, next) {
     const deleted = await model.remove(req.params.id);
 
     if (!deleted) {
-        return res.status(404).json({
-            error: {
-                status: 404,
-                message: 'Expense not found'
-            }
-        });
+        const error = new Error('Expense not found');
+        error.status = 404;
+
+        return next(error);
     }
 
     res.status(204).end();
