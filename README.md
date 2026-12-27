@@ -4,7 +4,7 @@
 
 - Full name: Dana Mukhtarova
 - Group: SE-2530
-- Last digit of student ID: [YOUR DIGIT]
+- Last digit of student ID: 9
 - Variant: 9 — Expenses
 
 ## Project Description
