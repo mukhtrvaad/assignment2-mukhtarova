@@ -1,0 +1,176 @@
+{
+    "info": {
+        "name": "Assignment 2 - Expenses API",
+        "description": "REST API endpoints and error cases",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000"
+        },
+        {
+            "key": "expenseId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "API Information",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/"
+            }
+        },
+        {
+            "name": "Get All Expenses",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/expenses"
+            }
+        },
+        {
+            "name": "Filter Expenses",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/expenses?category=Food"
+            }
+        },
+        {
+            "name": "Create Expense",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status is 201', function () {",
+                            "    pm.response.to.have.status(201);",
+                            "});",
+                            "if (pm.response.code === 201) {",
+                            "    pm.collectionVariables.set('expenseId', pm.response.json().data.id);",
+                            "}"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"description\": \"Coffee\",\n    \"amount\": 1200,\n    \"category\": \"Food\",\n    \"date\": \"2026-12-27\"\n}"
+                },
+                "url": "{{baseUrl}}/api/expenses"
+            }
+        },
+        {
+            "name": "Get Expense by ID",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+            }
+        },
+        {
+            "name": "Replace Expense",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"description\": \"Lunch\",\n    \"amount\": 2500,\n    \"category\": \"Food\",\n    \"date\": \"2026-12-27\"\n}"
+                },
+                "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+            }
+        },
+        {
+            "name": "Update Expense Partially",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"amount\": 3000\n}"
+                },
+                "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+            }
+        },
+        {
+            "name": "Delete Expense",
+            "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/expenses/{{expenseId}}"
+            }
+        },
+        {
+            "name": "Error - Invalid JSON",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"amount\": }"
+                },
+                "url": "{{baseUrl}}/api/expenses"
+            }
+        },
+        {
+            "name": "Error - Validation Failed",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"description\": \"\",\n    \"amount\": -500,\n    \"category\": \"\"\n}"
+                },
+                "url": "{{baseUrl}}/api/expenses"
+            }
+        },
+        {
+            "name": "Error - Expense Not Found",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/expenses/nonexistent-id"
+            }
+        },
+        {
+            "name": "Error - Method Not Allowed",
+            "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/expenses"
+            }
+        },
+        {
+            "name": "Error - Route Not Found",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/unknown"
+            }
+        }
+    ]
+}
